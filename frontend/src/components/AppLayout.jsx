@@ -4,7 +4,7 @@ import { Layout, Menu, Button, Typography, Avatar, Dropdown, Modal, Form, Input,
 import {
   DashboardOutlined, TeamOutlined, LogoutOutlined,
   UserOutlined, MenuFoldOutlined, MenuUnfoldOutlined,
-  LockOutlined,
+  LockOutlined, DollarCircleOutlined,
 } from "@ant-design/icons";
 import { useAuth } from "../context/AuthContext";
 import { authAPI } from "../services/api";
@@ -81,9 +81,10 @@ export default function AppLayout() {
             justifyContent: "center", borderBottom: "1px solid #f0f0f0",
           }}
         >
-          <Text strong style={{ fontSize: collapsed ? 14 : 16 }}>
-            {collapsed ? "ACME" : "ACME Salary"}
-          </Text>
+          <DollarCircleOutlined style={{ fontSize: 22, color: "#1677ff", marginRight: collapsed ? 0 : 8 }} />
+          {!collapsed && (
+            <Text strong style={{ fontSize: 16 }}>ACME Salary</Text>
+          )}
         </div>
         <Menu
           mode="inline"

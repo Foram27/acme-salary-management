@@ -4,7 +4,7 @@ import { Row, Col, Card, Statistic, Spin, Typography, Select, Space, Table, Tag,
 import {
   TeamOutlined, DollarOutlined, GlobalOutlined, BankOutlined,
   RiseOutlined, FallOutlined, UserOutlined, CrownOutlined,
-  FilterOutlined,
+  FilterOutlined, ClearOutlined,
 } from "@ant-design/icons";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -146,6 +146,17 @@ export default function DashboardPage() {
               <Select.Option key={c} value={c}>{c}</Select.Option>
             ))}
           </Select>
+          {(selectedDept || selectedCountry) && (
+            <Button
+              icon={<ClearOutlined />}
+              onClick={() => { setSelectedDept(null); setSelectedCountry(null); }}
+              size="small"
+              type="link"
+              danger
+            >
+              Clear
+            </Button>
+          )}
         </Space>
       </Row>
 

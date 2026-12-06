@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Table, Input, Select, Button, Space, Card, Row, Col,
@@ -6,7 +6,7 @@ import {
 } from "antd";
 import {
   SearchOutlined, DownloadOutlined, PlusOutlined,
-  EditOutlined, DeleteOutlined, EyeOutlined,
+  EditOutlined, DeleteOutlined, EyeOutlined, ClearOutlined,
 } from "@ant-design/icons";
 import { employeesAPI, analyticsAPI } from "../services/api";
 
@@ -26,6 +26,27 @@ export default function EmployeesPage() {
     min_salary: "", max_salary: "",
     sort_by: "created_at", sort_order: "desc",
   });
+  const [salaryInputs, setSalaryInputs] = useState({ min_salary: "", max_salary: "" });
+  const debounceRef = useRef(null);
+
+  const handleSalaryChange = (field, value) => {
+    setSalaryInputs((prev) => ({ ...prev, [field]: value }));
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => {
+      setFilters((prev) => ({ ...prev, [field]: value }));
+    }, 600);
+  };
+
+  const hasActiveFilters = filters.search || filters.department || filters.country || filters.min_salary || filters.max_salary;
+
+  const clearFilters = () => {
+    setFilters({
+      search: "", department: "", country: "",
+      min_salary: "", max_salary: "",
+      sort_by: "created_at", sort_order: "desc",
+    });
+    setSalaryInputs({ min_salary: "", max_salary: "" });
+  };
 
   const fetchEmployees = useCallback(async (page = 1, pageSize = 25) => {
     setLoading(true);
@@ -240,22 +261,29 @@ export default function EmployeesPage() {
               <Input
                 placeholder="Min salary"
                 type="number"
-                value={filters.min_salary}
-                onChange={(e) =>
-                  setFilters((prev) => ({ ...prev, min_salary: e.target.value }))
-                }
+                value={salaryInputs.min_salary}
+                onChange={(e) => handleSalaryChange("min_salary", e.target.value)}
                 style={{ width: 120 }}
               />
               <span>to</span>
               <Input
                 placeholder="Max salary"
                 type="number"
-                value={filters.max_salary}
-                onChange={(e) =>
-                  setFilters((prev) => ({ ...prev, max_salary: e.target.value }))
-                }
+                value={salaryInputs.max_salary}
+                onChange={(e) => handleSalaryChange("max_salary", e.target.value)}
                 style={{ width: 120 }}
               />
+              {hasActiveFilters && (
+                <Button
+                  icon={<ClearOutlined />}
+                  onClick={clearFilters}
+                  size="small"
+                  type="link"
+                  danger
+                >
+                  Clear
+                </Button>
+              )}
             </Space>
           </Col>
         </Row>
