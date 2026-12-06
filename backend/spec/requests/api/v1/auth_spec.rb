@@ -61,4 +61,31 @@ RSpec.describe "Api::V1::Auth", type: :request do
       expect(response).to have_http_status(:unauthorized)
     end
   end
+
+  describe "PUT /api/v1/auth/change_password" do
+    let(:user) { create(:user, password: "oldpass123") }
+
+    it "changes password with correct current password" do
+      put "/api/v1/auth/change_password",
+        params: { current_password: "oldpass123", new_password: "newpass456" },
+        headers: auth_headers(user)
+      expect(response).to have_http_status(:ok)
+      expect(user.reload.authenticate("newpass456")).to be_truthy
+    end
+
+    it "returns 400 with wrong current password" do
+      put "/api/v1/auth/change_password",
+        params: { current_password: "wrongpass", new_password: "newpass456" },
+        headers: auth_headers(user)
+      expect(response).to have_http_status(:bad_request)
+      json = JSON.parse(response.body)
+      expect(json["message"]).to eq("Current password is incorrect")
+    end
+
+    it "returns 401 without authentication" do
+      put "/api/v1/auth/change_password",
+        params: { current_password: "oldpass123", new_password: "newpass456" }
+      expect(response).to have_http_status(:unauthorized)
+    end
+  end
 end

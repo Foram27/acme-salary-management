@@ -5,6 +5,7 @@ Rails.application.routes.draw do
       post "auth/register", to: "auth#register"
       post "auth/login", to: "auth#login"
       get "auth/me", to: "auth#me"
+      put "auth/change_password", to: "auth#change_password"
 
       # Employee routes
       get "employees/export", to: "employees#export"

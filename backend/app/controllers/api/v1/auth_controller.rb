@@ -53,6 +53,30 @@ module Api
         ), status: :ok
       end
 
+      # PUT /api/v1/auth/change_password
+      # Headers: Authorization: Bearer <token>
+      # Request body: { current_password: string, new_password: string }
+      # Response 200: { status: "success", message: "Password changed successfully" }
+      # Response 400: { status: "error", message: "Current password is incorrect" }
+      # Response 422: { status: "error", message: "Validation failed", errors: [...] }
+      def change_password
+        unless @current_user.authenticate(params[:current_password])
+          return render json: ApiResponseService.bad_request(
+            message: "Current password is incorrect"
+          ), status: :bad_request
+        end
+
+        if @current_user.update(password: params[:new_password])
+          render json: ApiResponseService.success(
+            message: "Password changed successfully"
+          ), status: :ok
+        else
+          render json: ApiResponseService.unprocessable_entity(
+            errors: @current_user.errors.full_messages
+          ), status: :unprocessable_entity
+        end
+      end
+
       private
 
       def register_params
