@@ -9,6 +9,14 @@ A web-based salary management platform for ACME Corp's HR team, replacing Excel-
 - **Auth:** JWT-based authentication
 - **Testing:** RSpec (backend), Vitest (frontend)
 
+## Live Demo
+
+- **Frontend:** https://acme-salary-management-snowy.vercel.app
+- **Backend API:** https://acme-salary-api-b6rm.onrender.com
+- **Login:** `hr@acme.com` / `password123`
+
+> Note: Render free tier spins down after inactivity. First request may take ~50 seconds.
+
 ## Features
 
 - JWT-secured authentication (login/register)
@@ -19,6 +27,8 @@ A web-based salary management platform for ACME Corp's HR team, replacing Excel-
 - Salary revision history with audit trail
 - CSV export with active filters
 - Add/edit/delete employee records
+- Change password with current password verification
+- Fully responsive UI (mobile, tablet, desktop)
 
 ## Getting Started
 
@@ -54,14 +64,14 @@ Open http://localhost:5173 in your browser.
 
 ## Running Tests
 
-### Backend (75 tests)
+### Backend (78 tests)
 
 ```bash
 cd backend
 bundle exec rspec
 ```
 
-### Frontend (11 tests)
+### Frontend (19 tests)
 
 ```bash
 cd frontend

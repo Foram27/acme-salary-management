@@ -33,7 +33,9 @@
 
 While AI accelerated development, I made all architectural decisions:
 - Chose to keep scope focused on core salary management + analytics
-- Decided against authentication to keep assessment focused
-- Selected PostgreSQL for production-grade aggregation support
-- Designed the salary revision audit trail as a separate table (not just updated_at)
+- Implemented JWT auth with change password for secure access
+- Selected PostgreSQL for production-grade aggregation support (median via PERCENTILE_CONT)
+- Designed the salary revision audit trail as a separate table for full history
 - Chose server-side pagination over client-side for 10k record performance
+- Used debounced inputs on salary filters to prevent excessive API calls
+- Deployed backend on Render and frontend on Vercel for live demo
