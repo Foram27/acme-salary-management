@@ -120,9 +120,9 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <Row justify="space-between" align="middle" style={{ marginBottom: 20 }}>
+      <Row justify="space-between" align="middle" style={{ marginBottom: 20, gap: 12 }} wrap>
         <Title level={4} style={{ margin: 0 }}>Salary Analytics Dashboard</Title>
-        <Space>
+        <Space wrap className="dashboard-filters">
           <FilterOutlined style={{ color: "#8c8c8c" }} />
           <Select
             placeholder="All Departments"

@@ -197,9 +197,9 @@ export default function EmployeesPage() {
 
   return (
     <div>
-      <Row justify="space-between" align="middle" style={{ marginBottom: 16 }}>
+      <Row justify="space-between" align="middle" style={{ marginBottom: 16, gap: 12 }} wrap className="employee-header">
         <Title level={4} style={{ margin: 0 }}>Employees</Title>
-        <Space>
+        <Space wrap>
           <Button icon={<DownloadOutlined />} onClick={handleExport}>
             Export CSV
           </Button>
@@ -257,13 +257,13 @@ export default function EmployeesPage() {
             </Select>
           </Col>
           <Col xs={24} sm={8}>
-            <Space>
+            <Space wrap>
               <Input
                 placeholder="Min salary"
                 type="number"
                 value={salaryInputs.min_salary}
                 onChange={(e) => handleSalaryChange("min_salary", e.target.value)}
-                style={{ width: 120 }}
+                style={{ width: 110 }}
               />
               <span>to</span>
               <Input
@@ -271,7 +271,7 @@ export default function EmployeesPage() {
                 type="number"
                 value={salaryInputs.max_salary}
                 onChange={(e) => handleSalaryChange("max_salary", e.target.value)}
-                style={{ width: 120 }}
+                style={{ width: 110 }}
               />
               {hasActiveFilters && (
                 <Button

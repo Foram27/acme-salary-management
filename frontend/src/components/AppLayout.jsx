@@ -110,15 +110,16 @@ export default function AppLayout() {
           <Dropdown menu={{ items: userMenuItems }} placement="bottomRight">
             <div style={{ cursor: "pointer", display: "flex", alignItems: "center", gap: 8 }}>
               <Avatar icon={<UserOutlined />} style={{ backgroundColor: "#1677ff" }} />
-              <Text>{user?.name}</Text>
+              <Text className="user-name-text">{user?.name}</Text>
             </div>
           </Dropdown>
         </Header>
         <Content
           style={{
-            margin: 24, padding: 24, background: "#fff",
+            margin: "16px 12px", padding: "16px 12px", background: "#fff",
             borderRadius: 8, minHeight: 280,
           }}
+          className="app-content"
         >
           <Outlet />
         </Content>
