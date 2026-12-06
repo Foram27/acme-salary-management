@@ -31,6 +31,7 @@ export const authAPI = {
   login: (params) => api.post("/auth/login", params),
   register: (params) => api.post("/auth/register", params),
   me: () => api.get("/auth/me"),
+  changePassword: (data) => api.put("/auth/change_password", data),
 };
 
 export const employeesAPI = {
