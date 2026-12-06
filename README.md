@@ -11,7 +11,7 @@ A web-based salary management platform for ACME Corp's HR team, replacing Excel-
 
 ## Live Demo
 
-- **Frontend:** https://acme-salary-management-snowy.vercel.app
+- **Frontend:** https://acme-salary-management-dusky.vercel.app
 - **Backend API:** https://acme-salary-api-b6rm.onrender.com
 - **Login:** `hr@acme.com` / `password123`
 
