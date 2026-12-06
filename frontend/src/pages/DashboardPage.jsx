@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Row, Col, Card, Statistic, Spin, Typography, Select, Space, Table, Tag, Avatar } from "antd";
+import { Row, Col, Card, Statistic, Spin, Typography, Select, Space, Table, Tag, Avatar, Button } from "antd";
 import {
   TeamOutlined, DollarOutlined, GlobalOutlined, BankOutlined,
   RiseOutlined, FallOutlined, UserOutlined, CrownOutlined,
@@ -85,26 +85,27 @@ export default function DashboardPage() {
   const isFiltered = selectedDept || selectedCountry;
   const filteredStats = (() => {
     if (!isFiltered) return summary;
+    if (!byDepartment.length && !byCountry.length) return summary;
 
-    // Use whichever filtered dataset is active to compute stats
     let source = byDepartment;
     if (selectedDept) source = source.filter((d) => d.department === selectedDept);
     if (selectedCountry) {
-      // When country is also selected, use country data instead
       source = byCountry.filter((c) => c.country === selectedCountry);
     }
 
-    const totalEmployees = source.reduce((sum, r) => sum + r.employee_count, 0);
-    const totalPayroll = source.reduce((sum, r) => sum + r.total_payroll, 0);
+    if (!source.length) return summary;
+
+    const totalEmployees = source.reduce((sum, r) => sum + Number(r.employee_count || 0), 0);
+    const totalPayroll = source.reduce((sum, r) => sum + Number(r.total_payroll || 0), 0);
     const avgSalary = totalEmployees > 0 ? totalPayroll / totalEmployees : 0;
 
     return {
       total_employees: totalEmployees,
       total_payroll: totalPayroll,
       average_salary: Math.round(avgSalary * 100) / 100,
-      median_salary: summary?.median_salary, // median can't be computed client-side accurately
-      min_salary: source.length > 0 ? Math.min(...source.map((r) => r.min_salary)) : 0,
-      max_salary: source.length > 0 ? Math.max(...source.map((r) => r.max_salary)) : 0,
+      median_salary: summary?.median_salary,
+      min_salary: Math.min(...source.map((r) => Number(r.min_salary || 0))),
+      max_salary: Math.max(...source.map((r) => Number(r.max_salary || 0))),
       total_departments: selectedDept ? 1 : summary?.total_departments,
       total_countries: selectedCountry ? 1 : summary?.total_countries,
     };
